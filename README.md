@@ -1,5 +1,9 @@
 # SEO Research Toolkit
 
+The search data comes from the [Google SERP API](https://hasdata.com/apis/google-serp-api?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo) from HasData.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo) | [API documentation](https://docs.hasdata.com/apis/google-serp/serp?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo)
+
 ![Python 3.11 or newer badge](https://img.shields.io/badge/python-3.11+-blue) ![Powered by HasData badge](https://img.shields.io/badge/powered%20by-HasData-orange)
 
 [![HasData, the SERP API the toolkit calls](media/banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme)
