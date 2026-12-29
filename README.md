@@ -6,6 +6,10 @@
 
 Seven Python tools for SEO research, powered by the HasData API. They cover keyword research, competitive analysis, SERP intelligence, and content gap analysis at scale.
 
+Five of the seven tools call the [HasData Google SERP API](https://hasdata.com/apis/google-serp-api?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme-link). One of them, the AI Overview monitor, checks whether a results page carries an AI Overview.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme-link) · [API documentation](https://docs.hasdata.com/apis/google-serp-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme-link)
+
 ## Table of Contents
 
 - [SEO Research Toolkit](#seo-research-toolkit)
