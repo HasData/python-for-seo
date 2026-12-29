@@ -1,3 +1,4 @@
+import os
 import requests
 import xml.etree.ElementTree as ET
 import string
@@ -8,7 +9,7 @@ from requests.adapters import HTTPAdapter
 from requests.packages.urllib3.util.retry import Retry
 
 # --- CONFIGURATION (Injected by Manager) ---
-# These variables are set by seo_toolkit_manager.py
+# These variables are set by seo_manager.py
 # API_KEY = "your_api_key"
 # base_keyword = "coffee"
 # max_depth = 2
@@ -16,7 +17,9 @@ from requests.packages.urllib3.util.retry import Retry
 
 # Use defaults if running standalone
 if 'API_KEY' not in globals():
-    API_KEY = "HASDATA_API_KEY"
+    API_KEY = os.environ.get("HASDATA_API_KEY")
+    if not API_KEY:
+        raise SystemExit("Set HASDATA_API_KEY before running this script.")
 if 'base_keyword' not in globals():
     base_keyword = "coffee"
 if 'max_depth' not in globals():

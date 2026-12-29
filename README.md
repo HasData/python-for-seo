@@ -100,8 +100,8 @@ The setup is a clone, a pip install, and an API key.
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/seo-research-toolkit.git
-cd seo-research-toolkit
+git clone https://github.com/HasData/python-for-seo.git
+cd python-for-seo
 ```
 
 2. **Install dependencies**
@@ -116,18 +116,13 @@ pip install -r requirements.txt
 export HASDATA_API_KEY="your_api_key_here"
 ```
 
-**Option B: Configuration file**
-```bash
-echo "your_api_key_here" > .hasdata_config
-```
-
-**Option C: Interactive setup**
+**Option B: Interactive setup**
 ```bash
 python seo_manager.py
-# Select option [8] to configure
+# Select option [9] to configure the API key
 ```
 
-The key is stored once and reused by every tool.
+The manager saves keys entered in option 9 in `seo_config.json` in plain text. Keep this file private.
 
 ## Usage
 
@@ -173,18 +168,18 @@ python seo_manager.py 2  # Trends Analyzer
 Numbers follow the menu order.
 
 ### Individual Scripts
-Each tool can also be run independently:
+Set `HASDATA_API_KEY` in your environment first. Standalone scripts use their own defaults, not the manager settings.
 ```bash
-python google_suggest_harvester.py
-python trends_breakout_analyzer.py
-python paa_tree_builder.py
-python serp_intent_classifier.py
-python serp_similarity_matrix.py
-python content_gap_analyzer.py
-python ai_overview_monitor.py
+python scripts/google_suggest_harvester.py
+python scripts/trends_breakout_analyzer.py
+python scripts/paa_tree_builder.py
+python scripts/serp_intent_classifier.py
+python scripts/serp_similarity_matrix.py
+python scripts/content_gap_analyzer.py
+python scripts/ai_overview_monitor.py
 ```
 
-Outputs land next to the scripts as CSV or JSON.
+Tools print results or save files in the current working directory.
 
 ---
 

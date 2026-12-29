@@ -1,4 +1,5 @@
 import trafilatura
+import os
 import requests
 import pandas as pd
 import json
@@ -9,7 +10,9 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 # --- CONFIGURATION (Injected by Manager) ---
 if 'API_KEY' not in globals():
-    API_KEY = "HASDATA_API_KEY"
+    API_KEY = os.environ.get("HASDATA_API_KEY")
+    if not API_KEY:
+        raise SystemExit("Set HASDATA_API_KEY before running this script.")
 
 if 'target_keyword' not in globals():
     target_keyword = "health benefits of decaf coffee"

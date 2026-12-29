@@ -1,3 +1,4 @@
+import os
 import requests
 import pandas as pd
 import seaborn as sns
@@ -8,7 +9,9 @@ import time
 
 # --- CONFIGURATION (Injected by Manager) ---
 if 'API_KEY' not in globals():
-    API_KEY = "HASDATA_API_KEY"
+    API_KEY = os.environ.get("HASDATA_API_KEY")
+    if not API_KEY:
+        raise SystemExit("Set HASDATA_API_KEY before running this script.")
 
 if 'keywords' not in globals():
     keywords = [

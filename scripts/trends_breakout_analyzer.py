@@ -1,8 +1,11 @@
+import os
 import requests
 
 # --- CONFIGURATION (Injected by Manager) ---
 if 'API_KEY' not in globals():
-    API_KEY = "HASDATA_API_KEY"
+    API_KEY = os.environ.get("HASDATA_API_KEY")
+    if not API_KEY:
+        raise SystemExit("Set HASDATA_API_KEY before running this script.")
 if 'seed_topic' not in globals():
     seed_topic = "Coffee"
 if 'geo' not in globals():

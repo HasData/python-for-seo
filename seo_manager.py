@@ -43,7 +43,7 @@ class ConfigManager:
         
         # Default configuration
         return {
-            'api_key': os.environ.get('HASDATA_API_KEY', ''),
+            'api_key': '',
             'google_suggest_harvester': {
                 'base_keyword': 'coffee',
                 'max_depth': 2,
@@ -452,7 +452,7 @@ def run_tool(tool_number: int, config_manager: ConfigManager):
     # Execute the tool script with injected configuration
     try:
         # Read the script
-        with open(script_path, 'r') as f:
+        with open(script_path, 'r', encoding='utf-8') as f:
             script_content = f.read()
         
         # Prepare execution environment
@@ -517,15 +517,15 @@ def main():
             print_banner()
             print(f"""
 {Colors.BOLD}Usage:{Colors.END}
-  python seo_toolkit_manager.py          Run in interactive mode
-  python seo_toolkit_manager.py [1-9]    Run specific tool or config
-  python seo_toolkit_manager.py --help   Show this help message
+  python seo_manager.py          Run in interactive mode
+  python seo_manager.py [1-9]    Run specific tool or config
+  python seo_manager.py --help   Show this help message
 
 {Colors.BOLD}Examples:{Colors.END}
-  python seo_toolkit_manager.py          # Interactive menu
-  python seo_toolkit_manager.py 1        # Run Google Suggest Harvester
-  python seo_toolkit_manager.py 8        # Configure tool settings
-  python seo_toolkit_manager.py 9        # Configure API key
+  python seo_manager.py          # Interactive menu
+  python seo_manager.py 1        # Run Google Suggest Harvester
+  python seo_manager.py 8        # Configure tool settings
+  python seo_manager.py 9        # Configure API key
             """)
             sys.exit(0)
         elif sys.argv[1].isdigit():
