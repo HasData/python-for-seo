@@ -1,0 +1,4 @@
+# the manager keeps API keys here in plain text
+seo_config.json
+*.csv
+__pycache__/

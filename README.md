@@ -25,8 +25,9 @@ Five of the seven tools call the [HasData Google SERP API](https://hasdata.com/a
 - [Usage](#usage)
 - [Configuration](#-configuration)
 - [Output Examples](#output-examples)
-- [Troubleshooting](#-troubleshooting)
-- [Advanced Workflows](#-advanced-workflows)
+- [Troubleshooting](#troubleshooting)
+- [Advanced Workflows](#advanced-workflows)
+- [The AI-Script Study](#the-ai-script-study)
 - [Acknowledgments](#acknowledgments)
 - [Support](#support)
 
@@ -94,7 +95,7 @@ The setup is a clone, a pip install, and an API key.
 
 ### Prerequisites
 - Python 3.11 or higher
-- HasData API key ([Get one here](https://hasdata.com?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme))
+- HasData API key ([Get one here](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=python-for-seo&utm_content=python-for-seo-readme))
 
 ### Setup
 
@@ -122,7 +123,7 @@ python seo_manager.py
 # Select option [9] to configure the API key
 ```
 
-The manager saves keys entered in option 9 in `seo_config.json` in plain text. Keep this file private.
+The manager saves keys entered in option 9 in `seo_config.json` in plain text. Keep this file private: the repository's `.gitignore` keeps it, and the CSV files the tools write, out of git.
 
 ## Usage
 
@@ -189,50 +190,50 @@ Settings live in the scripts and in the manager menu.
 
 ### Tool-Specific Settings
 
-Each tool keeps its parameters in a block at the top of the script.
+Each tool keeps its defaults near the top of the script, in lower-case variables the manager can override; menu option [8] sets them without editing the file. To change a default, edit these lines:
 
 **Google Suggest Harvester**
 ```python
-BASE_KEYWORD = "coffee"
-MAX_DEPTH = 2  # 1 = a-z, 2 = aa-zz
-MAX_WORKERS = 15  # Concurrent requests (check your plan limits)
+base_keyword = "coffee"
+max_depth = 2  # 1 = a-z, 2 = aa-zz
+max_workers = 1  # Concurrent requests; raise it within your plan's concurrency limit
 ```
 
 **Trends Breakout Analyzer**
 ```python
-SEED_TOPIC = "Coffee"
+seed_topic = "Coffee"
 date = "now 7-d"  # Time range: now 1-d, now 7-d, today 12-m, etc.
 geo = "US"  # Country code
 ```
 
 **PAA Tree Builder**
 ```python
-ROOT_KEYWORD = "coffee"
-MAX_DEPTH = 2  # Recursion levels
+root_keyword = "coffee"
+max_depth = 2  # Recursion levels
 ```
 
 **SERP Intent Classifier**
 ```python
-KEYWORD = "instant coffee"
-deviceType = "desktop"  # or "mobile"
+keyword = "instant coffee"
+device_type = "desktop"  # or "mobile"
 ```
 
 **SERP Similarity Matrix**
 ```python
-KEYWORDS = ["keyword1", "keyword2", ...]  # List of related terms
+keywords = ["keyword1", "keyword2", ...]  # List of related terms
 ```
 
 **Content Gap Analyzer**
 ```python
-TARGET_KEYWORD = "health benefits of decaf coffee"
-MY_URL = "https://example.com/your-article"
-TOP_N_COMPETITORS = 10
+target_keyword = "health benefits of decaf coffee"
+my_url = "https://example.com/your-article"
+top_n_competitors = 10
 ```
 
 **AI Overview Monitor**
 ```python
-TARGET_DOMAIN = "webmd.com"
-KEYWORDS = ["keyword1", "keyword2", ...]
+target_domain = "webmd.com"
+keywords = ["keyword1", "keyword2", ...]
 ```
 
 ---
@@ -251,7 +252,7 @@ Done. Collected 1847 unique keywords.
 Saved to long_tail_keywords_hasdata.csv
 ```
 
-Around twelve requests a second is normal on the default settings.
+That run used 15 workers. The default is one request at a time, so expect it to take several times longer until you raise `max_workers` within your plan's concurrency limit.
 
 ### Trends Breakout Analyzer
 
